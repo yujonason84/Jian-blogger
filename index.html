@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>晨光咖啡誌 Morning Roast — 精品咖啡與慢生活誌</title>
+
+  <!-- Google Fonts: Noto Serif TC (Editorial Headings), Noto Sans TC & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFCFA',
+              100: '#FAF8F5',
+              200: '#F3EFEA',
+              300: '#E7DFD5',
+            },
+            espresso: {
+              50: '#F6F3F1',
+              100: '#E8E0DB',
+              200: '#CFC0B7',
+              400: '#8C7466',
+              600: '#5C4336',
+              700: '#422E24',
+              800: '#2C1E18',
+              900: '#1C130F',
+              950: '#120C09',
+            },
+            caramel: {
+              400: '#E09A52',
+              500: '#C67D3B',
+              600: '#A86428',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar for a refined editorial feel */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(140, 116, 102, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(198, 125, 59, 0.65);
+    }
+
+    /* Smooth modal transitions */
+    .modal-backdrop {
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    /* Custom range slider for coffee calculator */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: #E7DFD5;
+    }
+    .dark input[type="range"]::-webkit-slider-runnable-track {
+      background: #422E24;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #C67D3B;
+      margin-top: -6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+  </style>
+</head>
+
+<body class="bg-cream-100 text-espresso-800 dark:bg-espresso-950 dark:text-cream-100 font-sans antialiased transition-colors duration-300 selection:bg-caramel-500/20 selection:text-caramel-600">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-cream-100/90 dark:bg-espresso-950/90 backdrop-blur-md border-b border-espresso-200/60 dark:border-espresso-800/80 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3 gap-3">
+
+        <!-- Brand Logo -->
+        <a href="#" onclick="resetFilters(event)" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-espresso-800 dark:bg-caramel-500 text-cream-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <!-- Inline SVG: Minimalist Coffee Dripper & Bean -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+              <line x1="6" y1="2" x2="6" y2="4" />
+              <line x1="10" y1="2" x2="10" y2="4" />
+              <line x1="14" y1="2" x2="14" y2="4" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-serif text-lg sm:text-xl font-bold tracking-wide leading-tight text-espresso-900 dark:text-cream-50">晨光咖啡誌</span>
+            <span class="text-[10px] tracking-[0.22em] uppercase text-espresso-400 dark:text-espresso-200/70 font-medium">Morning Roast</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-espresso-600 dark:text-espresso-200">
+          <button onclick="selectCategory('全部')" class="hover:text-caramel-500 transition-colors">精選專欄</button>
+          <button onclick="selectCategory('手沖技巧')" class="hover:text-caramel-500 transition-colors">手沖技巧</button>
+          <button onclick="selectCategory('咖啡豆評測')" class="hover:text-caramel-500 transition-colors">豆單評測</button>
+          <button onclick="scrollToCalculator()" class="hover:text-caramel-500 transition-colors flex items-center gap-1">
+            <span>粉水比計算機</span>
+          </button>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Bookmarks Filter Toggle -->
+          <button id="navBookmarkBtn" onclick="toggleBookmarkFilter()" title="我的收藏"
+            class="relative p-2.5 rounded-xl border border-espresso-200/80 dark:border-espresso-800 bg-cream-50 dark:bg-espresso-900 text-espresso-700 dark:text-cream-200 hover:border-caramel-500 hover:text-caramel-500 transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+            </svg>
+            <span id="bookmarkCountBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-caramel-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Theme Toggle (Light / Dark Roast) -->
+          <button id="themeToggleBtn" onclick="toggleTheme()" title="切換淺色 / 深烘焙模式"
+            class="p-2.5 rounded-xl border border-espresso-200/80 dark:border-espresso-800 bg-cream-50 dark:bg-espresso-900 text-espresso-700 dark:text-cream-200 hover:border-caramel-500 hover:text-caramel-500 transition-all">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+
+          <!-- Write New Article Button -->
+          <button onclick="openWriteModal()"
+            class="flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-xl bg-espresso-800 hover:bg-espresso-700 dark:bg-caramel-500 dark:hover:bg-caramel-400 text-cream-50 text-xs sm:text-sm font-medium shadow-sm transition-all active:scale-95">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <span class="hidden sm:inline">撰寫新文章</span>
+            <span class="sm:hidden">撰寫</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO FEATURED ARTICLE SECTION ==================== -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10">
+    <div id="heroContainer" class="relative rounded-3xl overflow-hidden bg-cream-50 dark:bg-espresso-900 border border-espresso-200/70 dark:border-espresso-800 shadow-sm">
+      <!-- Dynamically populated by JS -->
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT + SIDEBAR ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+      <!-- LEFT COLUMN (8 cols): Search, Filters, and Article Grid -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- Filter & Search Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-espresso-200/70 dark:border-espresso-800">
+          <!-- Category Pills -->
+          <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Real-time Search Input -->
+          <div class="relative w-full sm:w-64 shrink-0">
+            <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-espresso-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input id="searchInput" type="text" placeholder="搜尋文章、產區或風味..."
+              oninput="handleSearch(this.value)"
+              class="w-full pl-10 pr-8 py-2 rounded-xl text-sm bg-cream-50 dark:bg-espresso-900 border border-espresso-200/80 dark:border-espresso-800 text-espresso-800 dark:text-cream-100 placeholder-espresso-400 focus:outline-none focus:border-caramel-500 focus:ring-2 focus:ring-caramel-500/20 transition-all" />
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-espresso-400 hover:text-espresso-700 dark:hover:text-cream-100 p-1">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Filter Status -->
+        <div class="flex items-center justify-between text-xs text-espresso-400 dark:text-espresso-200/70">
+          <span id="resultsCount">共 6 篇文章</span>
+          <span id="activeFilterLabel" class="font-medium text-caramel-600 dark:text-caramel-400"></span>
+        </div>
+
+        <!-- Articles Grid -->
+        <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 px-6 rounded-3xl bg-cream-50 dark:bg-espresso-900/60 border border-dashed border-espresso-200 dark:border-espresso-800">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-cream-200 dark:bg-espresso-800 flex items-center justify-center text-caramel-500">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-espresso-800 dark:text-cream-100 mb-1">找不到符合條件的文章</h3>
+          <p class="text-sm text-espresso-400 dark:text-espresso-200/70 mb-5">試試看更換其他關鍵字，或瀏覽所有咖啡專欄。</p>
+          <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-espresso-800 dark:bg-caramel-500 text-cream-50 text-sm font-medium hover:opacity-90 transition">
+            顯示全部文章
+          </button>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN (4 cols): Sticky Sidebar with Pour-Over Calculator & Editorial Note -->
+      <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+
+        <!-- Interactive Widget: Pour-Over Ratio Calculator -->
+        <div id="calculatorWidget" class="rounded-3xl bg-cream-50 dark:bg-espresso-900 border border-espresso-200/80 dark:border-espresso-800 p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-caramel-500/15 text-caramel-600 dark:text-caramel-400 flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="font-serif text-lg font-bold text-espresso-900 dark:text-cream-50 leading-tight">手沖粉水比計算機</h2>
+                <p class="text-xs text-espresso-400 dark:text-espresso-200/70">即時計算注水克數與分段時間</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coffee Dose Input -->
+          <div class="space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="doseRange" class="text-xs font-medium text-espresso-600 dark:text-espresso-200">咖啡粉克數 (g)</label>
+                <div class="flex items-center gap-1">
+                  <input id="doseNumber" type="number" min="8" max="60" value="15" oninput="syncDose(this.value)"
+                    class="w-16 text-right px-2 py-1 rounded-lg text-sm font-bold bg-cream-200/70 dark:bg-espresso-800 text-espresso-900 dark:text-cream-50 border border-transparent focus:border-caramel-500 focus:outline-none" />
+                  <span class="text-xs text-espresso-400">g</span>
+                </div>
+              </div>
+              <input id="doseRange" type="range" min="10" max="40" step="1" value="15" oninput="syncDose(this.value)" class="w-full" />
+            </div>
+
+            <!-- Ratio Selector -->
+            <div>
+              <label class="block text-xs font-medium text-espresso-600 dark:text-espresso-200 mb-2">粉水比 (Coffee : Water)</label>
+              <div class="grid grid-cols-4 gap-2" id="ratioButtons">
+                <button onclick="setRatio(14)" data-ratio="14" class="ratio-btn py-2 rounded-xl text-xs font-semibold border transition-all">1:14</button>
+                <button onclick="setRatio(15)" data-ratio="15" class="ratio-btn py-2 rounded-xl text-xs font-semibold border transition-all">1:15</button>
+                <button onclick="setRatio(16)" data-ratio="16" class="ratio-btn py-2 rounded-xl text-xs font-semibold border transition-all">1:16</button>
+                <button onclick="setRatio(17)" data-ratio="17" class="ratio-btn py-2 rounded-xl text-xs font-semibold border transition-all">1:17</button>
+              </div>
+            </div>
+
+            <!-- Roast Level Selector -->
+            <div>
+              <label class="block text-xs font-medium text-espresso-600 dark:text-espresso-200 mb-2">烘焙度（調整建議水溫）</label>
+              <div class="grid grid-cols-3 gap-2" id="roastButtons">
+                <button onclick="setRoast('light')" data-roast="light" class="roast-btn py-1.5 rounded-xl text-xs font-medium border transition-all">淺焙</button>
+                <button onclick="setRoast('medium')" data-roast="medium" class="roast-btn py-1.5 rounded-xl text-xs font-medium border transition-all">中焙</button>
+                <button onclick="setRoast('dark')" data-roast="dark" class="roast-btn py-1.5 rounded-xl text-xs font-medium border transition-all">深焙</button>
+              </div>
+            </div>
+
+            <!-- Output Summary Box -->
+            <div class="grid grid-cols-3 gap-2 p-3.5 rounded-2xl bg-espresso-800 dark:bg-espresso-950 text-cream-50 text-center">
+              <div>
+                <div class="text-[10px] text-cream-200/70 uppercase tracking-wider">總注水量</div>
+                <div class="text-lg font-bold text-caramel-400 mt-0.5"><span id="calcTotalWater">225</span><span class="text-xs font-normal ml-0.5">ml</span></div>
+              </div>
+              <div class="border-x border-espresso-700/80">
+                <div class="text-[10px] text-cream-200/70 uppercase tracking-wider">建議水溫</div>
+                <div class="text-lg font-bold text-cream-50 mt-0.5"><span id="calcTemp">92</span><span class="text-xs font-normal ml-0.5">°C</span></div>
+              </div>
+              <div>
+                <div class="text-[10px] text-cream-200/70 uppercase tracking-wider">預估萃出</div>
+                <div class="text-lg font-bold text-cream-50 mt-0.5"><span id="calcYield">195</span><span class="text-xs font-normal ml-0.5">ml</span></div>
+              </div>
+            </div>
+
+            <!-- 3-Stage Pouring Schedule -->
+            <div class="pt-1">
+              <div class="text-xs font-semibold text-espresso-700 dark:text-cream-200 mb-2.5 flex items-center justify-between">
+                <span>建議三段式注水節奏</span>
+                <span class="text-[11px] font-normal text-espresso-400">目標總時間 2:10</span>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-cream-200/60 dark:bg-espresso-800/70">
+                  <div class="flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-caramel-500/20 text-caramel-600 dark:text-caramel-400 font-bold flex items-center justify-center text-[10px]">1</span>
+                    <div>
+                      <div class="font-semibold text-espresso-800 dark:text-cream-100">悶蒸 (Bloom)</div>
+                      <div class="text-[11px] text-espresso-400">0:00 – 0:35</div>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-bold text-espresso-900 dark:text-cream-50">注至 <span id="stage1Target">30</span> g</div>
+                    <div class="text-[10px] text-espresso-400">喚醒排氣</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-cream-200/60 dark:bg-espresso-800/70">
+                  <div class="flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-caramel-500/20 text-caramel-600 dark:text-caramel-400 font-bold flex items-center justify-center text-[10px]">2</span>
+                    <div>
+                      <div class="font-semibold text-espresso-800 dark:text-cream-100">第一段主注水</div>
+                      <div class="text-[11px] text-espresso-400">0:35 – 1:15</div>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-bold text-espresso-900 dark:text-cream-50">注至 <span id="stage2Target">135</span> g</div>
+                    <div class="text-[10px] text-espresso-400">中心繞圈萃取甜感</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-cream-200/60 dark:bg-espresso-800/70">
+                  <div class="flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-caramel-500/20 text-caramel-600 dark:text-caramel-400 font-bold flex items-center justify-center text-[10px]">3</span>
+                    <div>
+                      <div class="font-semibold text-espresso-800 dark:text-cream-100">第二段尾段注水</div>
+                      <div class="text-[11px] text-espresso-400">1:15 – 2:10</div>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-bold text-espresso-900 dark:text-cream-50">注至 <span id="stage3Target">225</span> g</div>
+                    <div class="text-[10px] text-espresso-400">平衡醇厚度</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Editorial About Card -->
+        <div class="rounded-3xl bg-cream-200/60 dark:bg-espresso-900/70 border border-espresso-200/60 dark:border-espresso-800 p-6">
+          <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-caramel-600 dark:text-caramel-400">About Morning Roast</span>
+          <h3 class="font-serif text-lg font-bold text-espresso-900 dark:text-cream-50 mt-1 mb-2">以一杯晨間手沖，安放日常</h3>
+          <p class="text-xs leading-relaxed text-espresso-600 dark:text-espresso-200/80 mb-4">
+            「晨光咖啡誌」是一份專注於精品咖啡風味探索、居家沖煮科學與獨立咖啡館文化的線上誌。無論你是剛入手第一支濾杯的新手，或是熱愛鑽研水質與萃取率的玩家，這裡都有屬於你的咖啡靈感。
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-cream-50 dark:bg-espresso-800 text-[11px] text-espresso-600 dark:text-cream-200">#單品手沖</span>
+            <span class="px-2.5 py-1 rounded-lg bg-cream-50 dark:bg-espresso-800 text-[11px] text-espresso-600 dark:text-cream-200">#淺焙果酸</span>
+            <span class="px-2.5 py-1 rounded-lg bg-cream-50 dark:bg-espresso-800 text-[11px] text-espresso-600 dark:text-cream-200">#台北咖啡館</span>
+            <span class="px-2.5 py-1 rounded-lg bg-cream-50 dark:bg-espresso-800 text-[11px] text-espresso-600 dark:text-cream-200">#沖煮科學</span>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-espresso-200/70 dark:border-espresso-800 bg-cream-50 dark:bg-espresso-950 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-espresso-400 dark:text-espresso-200/60">
+      <div class="flex items-center gap-2">
+        <span class="font-serif font-bold text-espresso-800 dark:text-cream-100 text-sm">晨光咖啡誌 Morning Roast</span>
+        <span>·</span>
+        <span>精品咖啡與慢生活編輯室</span>
+      </div>
+      <p>© 2026 Morning Roast Editorial. Brewed with care.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== IMMERSIVE ARTICLE READING MODAL ==================== -->
+  <div id="readModal" class="fixed inset-0 z-50 hidden items-center justify-center p-0 sm:p-6 bg-espresso-950/70 modal-backdrop overflow-y-auto">
+    <div class="relative w-full max-w-3xl bg-cream-50 dark:bg-espresso-900 sm:rounded-3xl shadow-2xl border border-espresso-200/60 dark:border-espresso-800 overflow-hidden my-auto max-h-screen sm:max-h-[90vh] flex flex-col">
+
+      <!-- Modal Top Sticky Bar -->
+      <div class="flex items-center justify-between px-5 sm:px-8 py-4 border-b border-espresso-200/60 dark:border-espresso-800 bg-cream-50/95 dark:bg-espresso-900/95 backdrop-blur-sm shrink-0">
+        <span id="modalCategory" class="px-3 py-1 rounded-full text-xs font-semibold bg-caramel-500/15 text-caramel-600 dark:text-caramel-400"></span>
+        <div class="flex items-center gap-2">
+          <button onclick="copyArticleLink()" title="複製連結" class="p-2 rounded-xl hover:bg-cream-200 dark:hover:bg-espresso-800 text-espresso-600 dark:text-cream-200 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </button>
+          <button onclick="closeReadModal()" title="關閉" class="p-2 rounded-xl hover:bg-cream-200 dark:hover:bg-espresso-800 text-espresso-600 dark:text-cream-200 transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Article Body -->
+      <div class="overflow-y-auto px-5 sm:px-10 py-6 sm:py-8 space-y-6">
+        <div class="space-y-3">
+          <h1 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-bold leading-snug text-espresso-900 dark:text-cream-50"></h1>
+          <div class="flex flex-wrap items-center gap-3 text-xs text-espresso-400 dark:text-espresso-200/70">
+            <span id="modalAuthor" class="font-medium text-espresso-700 dark:text-cream-200"></span>
+            <span>·</span>
+            <span id="modalDate"></span>
+            <span>·</span>
+            <span id="modalReadTime"></span>
+          </div>
+        </div>
+
+        <!-- Cover Image -->
+        <div class="rounded-2xl overflow-hidden aspect-[16/9] bg-cream-200 dark:bg-espresso-800">
+          <img id="modalImage" src="" alt="" class="w-full h-full object-cover" />
+        </div>
+
+        <!-- Flavor Notes -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="text-xs font-semibold text-espresso-500 dark:text-espresso-300 mr-1">風味筆記：</span>
+          <div id="modalFlavors" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Article Content -->
+        <div id="modalContent" class="space-y-4 text-base leading-8 text-espresso-700 dark:text-cream-100/90 font-normal">
+          <!-- Paragraphs rendered via JS -->
+        </div>
+
+        <!-- Interactive Like & Bookmark Bar -->
+        <div class="flex items-center justify-between pt-6 border-t border-espresso-200/70 dark:border-espresso-800">
+          <div class="flex items-center gap-3">
+            <button id="modalLikeBtn" onclick="toggleLikeCurrent()" class="flex items-center gap-2 px-4 py-2 rounded-xl border text-sm font-medium transition-all active:scale-95">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <span id="modalLikeCount">0</span>
+            </button>
+            <button id="modalBookmarkBtn" onclick="toggleBookmarkCurrent()" class="flex items-center gap-2 px-4 py-2 rounded-xl border text-sm font-medium transition-all active:scale-95">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              <span id="modalBookmarkText">收藏文章</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Comments Section -->
+        <div class="pt-6 border-t border-espresso-200/70 dark:border-espresso-800 space-y-5">
+          <h3 class="font-serif text-lg font-bold text-espresso-900 dark:text-cream-50">
+            讀者交流 (<span id="modalCommentCount">0</span>)
+          </h3>
+
+          <!-- Add Comment Form -->
+          <form onsubmit="submitComment(event)" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input id="commentAuthorInput" type="text" required placeholder="您的暱稱（例如：手沖愛好者）"
+                class="sm:col-span-1 px-3.5 py-2.5 rounded-xl text-sm bg-cream-100 dark:bg-espresso-800 border border-espresso-200 dark:border-espresso-700 focus:outline-none focus:border-caramel-500" />
+              <input id="commentTextInput" type="text" required placeholder="分享您的沖煮心得或對這支豆子的看法..."
+                class="sm:col-span-2 px-3.5 py-2.5 rounded-xl text-sm bg-cream-100 dark:bg-espresso-800 border border-espresso-200 dark:border-espresso-700 focus:outline-none focus:border-caramel-500" />
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="px-5 py-2 rounded-xl bg-espresso-800 dark:bg-caramel-500 text-cream-50 text-xs sm:text-sm font-medium hover:opacity-90 transition">
+                發表留言
+              </button>
+            </div>
+          </form>
+
+          <!-- Comments List -->
+          <div id="modalCommentsList" class="space-y-3">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== WRITE NEW ARTICLE MODAL ==================== -->
+  <div id="writeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso-950/70 modal-backdrop overflow-y-auto">
+    <div class="relative w-full max-w-2xl bg-cream-50 dark:bg-espresso-900 rounded-3xl shadow-2xl border border-espresso-200/60 dark:border-espresso-800 overflow-hidden my-auto max-h-[90vh] flex flex-col">
+
+      <div class="flex items-center justify-between px-6 py-4 border-b border-espresso-200/60 dark:border-espresso-800 shrink-0">
+        <div>
+          <h2 class="font-serif text-xl font-bold text-espresso-900 dark:text-cream-50">撰寫新咖啡專欄</h2>
+          <p class="text-xs text-espresso-400">文章將自動儲存於您的瀏覽器中</p>
+        </div>
+        <button onclick="closeWriteModal()" class="p-2 rounded-xl hover:bg-cream-200 dark:hover:bg-espresso-800 text-espresso-600 dark:text-cream-200 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="writeArticleForm" onsubmit="submitNewArticle(event)" class="overflow-y-auto p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-espresso-700 dark:text-cream-200 mb-1.5">文章標題 *</label>
+          <input id="newTitle" type="text" required placeholder="例如：巴拿馬 藝伎日曬：極致花香與蜂蜜尾韻的沖煮筆記"
+            class="w-full px-4 py-2.5 rounded-xl text-sm bg-cream-100 dark:bg-espresso-800 border border-espresso-200 dark:border-espresso-700 focus:outline-none focus:border-caramel-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-espresso-700 dark:text-cream-200 mb-1.5">文章分類 *</label>
+            <select id="newCategory" required
+              class="w-full px-4 py-2.5 rounded-xl text-sm bg-cream-100 dark:bg-espresso-800 border border-espresso-200 dark:border-espresso-700 focus:outline-none focus:border-caramel-500">
+              <option value="手沖技巧">手沖技巧</option>
+              <option value="咖啡豆評測">咖啡豆評測</option>
+              <option value="咖啡館筆記">咖啡館筆記</option>
+              <option value="器具推薦">器具推薦</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-espresso-700 dark:text-cream-200 mb-1.5">作者名稱</label>
+            <input id="newAuthor" type="text" placeholder="晨光編輯部" value="晨光讀者"
+              class="w-full px-4 py-2.5 rounded-xl text-sm bg-cream-100 dark:bg-espresso-800 border border-espresso-200 dark:border-espresso-700 focus:outline-none focus:border-caramel-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-espresso-700 dark:text-cream-200 mb-1.5">風味筆記標籤（以逗號分隔）</label>
+            <input id="newFlavors" type="text" placeholder="花香, 柑橘, 蜂蜜, 黑巧克力"
+              class="w-full px-4 py-2.5 rounded-xl text-sm bg-cream-100 dark:bg-espresso-800 border border-espresso-200 dark:border-espresso-700 focus:outline-none focus:border-caramel-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-espresso-700 dark:text-cream-200 mb-1.5">封面圖片網址（選填）</label>
+            <input id="newImage" type="url" placeholder="留空將自動套用精選咖啡攝影"
+              class="w-full px-4 py-2.5 rounded-xl text-sm bg-cream-100 dark:bg-espresso-800 border border-espresso-200 dark:border-espresso-700 focus:outline-none focus:border-caramel-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-espresso-700 dark:text-cream-200 mb-1.5">文章摘要 *</label>
+          <textarea id="newSummary" rows="2" required placeholder="用一兩句話介紹這篇文章的核心亮點..."
+            class="w-full px-4 py-2.5 rounded-xl text-sm bg-cream-100 dark:bg-espresso-800 border border-espresso-200 dark:border-espresso-700 focus:outline-none focus:border-caramel-500"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-espresso-700 dark:text-cream-200 mb-1.5">文章正文 *</label>
+          <textarea id="newContent" rows="6" required placeholder="寫下完整的沖煮參數、品飲筆記或探店故事（可使用換行分段）..."
+            class="w-full px-4 py-2.5 rounded-xl text-sm bg-cream-100 dark:bg-espresso-800 border border-espresso-200 dark:border-espresso-700 focus:outline-none focus:border-caramel-500"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="closeWriteModal()" class="px-5 py-2.5 rounded-xl text-sm font-medium text-espresso-600 dark:text-cream-200 hover:bg-cream-200 dark:hover:bg-espresso-800 transition">
+            取消
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-espresso-800 dark:bg-caramel-500 text-cream-50 text-sm font-semibold hover:opacity-90 shadow-sm transition">
+            發布文章
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="px-5 py-3 rounded-2xl bg-espresso-900 dark:bg-cream-100 text-cream-50 dark:text-espresso-900 text-sm font-medium shadow-xl flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-caramel-500"></span>
+      <span id="toastMessage">已完成操作</span>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * 晨光咖啡誌 Morning Roast — Core Application Logic
+     * Features: LocalStorage persistence, Category & Search Filtering,
+     * Immersive Reader Modal with Likes/Bookmarks/Comments,
+     * New Article Publisher, and Interactive Pour-Over Calculator.
+     */
+
+    const STORAGE_KEY = 'morning_roast_articles_v1';
+    const THEME_KEY = 'morning_roast_theme';
+    const CATEGORIES = ['全部', '手沖技巧', '咖啡豆評測', '咖啡館筆記', '器具推薦'];
+
+    // Default curated Traditional Chinese coffee articles (6 rich articles)
+    const DEFAULT_ARTICLES = [
+      {
+        id: 'art-1',
+        featured: true,
+        title: 'V60 三段式注水法完全解析：如何沖出清澈甘甜的淺焙果酸？',
+        category: '手沖技巧',
+        date: '2026-12-12',
+        readTime: '6 分鐘閱讀',
+        author: '林辰安 · 首席沖煮師',
+        image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80',
+        summary: '淺焙水洗豆常一不小心就沖出尖銳的酸澀或空洞感？透過精準控制悶蒸排氣與兩段主注水節奏，在家也能輕鬆萃取出宛如茶感般清澈、尾韻甘甜的精品手沖。',
+        content: [
+          '在手沖咖啡的世界裡，Hario V60 錐形濾杯幾乎是每位咖啡愛好者的起點，卻也是最考驗注水穩定度的器具。它的螺旋肋骨與大孔徑設計讓流速極快，這意味著水流的大小、繞圈的範圍與水溫的細微變化，都會直接反映在杯中風味。',
+          '針對淺焙非洲豆（如衣索比亞水洗或肯亞），我們最推薦採用「三段式注水法」，以 15 克咖啡粉搭配 225 毫升 92°C 熱水（粉水比 1:15），研磨度設定在中細研磨（約細砂糖顆粒）。',
+          '第一段「悶蒸（0:00 - 0:35）」：溫柔注入 30 克熱水，確保所有咖啡粉均勻浸潤。新鮮烘焙的咖啡豆會在此時大量釋放二氧化碳，形成漂亮的漢堡狀膨脹，靜待 35 秒讓排氣完成，這是後續萃取均勻的關鍵。',
+          '第二段「甜感萃取（0:35 - 1:15）」：以穩定細水流從中心向外緩慢畫圓，注水至 135 克。這一段決定了咖啡的香氣與酸甜主調，切記水流不要直接沖刷濾紙邊緣，以免產生旁路效應（Bypass）導致風味稀釋。',
+          '第三段「尾段平衡（1:15 - 2:10）」：待水位下降至粉床約三分之一處，再溫和補水至 225 克。最後在 2 分 10 秒左右完成滴濾。剛入口時會感受到明亮的柑橘與白花香氣，放涼後更會浮現蜂蜜般的細緻甜感。'
+        ],
+        flavors: ['佛手柑', '白桃', '茉莉花香', '蔗糖甜感'],
+        likes: 128,
+        liked: false,
+        bookmarked: false,
+        comments: [
+          { author: '小宇', date: '2026-12-14', text: '照著這個三段式比例沖手邊的耶加雪菲，酸質真的變得柔和很多！' },
+          { author: 'Chloe', date: '2026-12-15', text: '原來水位下降三分之一再補最後一段差這麼多，感謝分享。' }
+        ]
+      },
+      {
+        id: 'art-2',
+        featured: false,
+        title: '衣索比亞 耶加雪菲 潔蒂普村 水洗 G1：宛如盛夏白桃與茉莉花茶的優雅',
+        category: '咖啡豆評測',
+        date: '2026-12-08',
+        readTime: '5 分鐘閱讀',
+        author: '蘇語晴 · 杯測師',
+        image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1000&q=80',
+        summary: '來自海拔 2,100 公尺高地的經典水洗批次，乾香即撲鼻而來的白色花香，入口則是清透的檸檬草與水蜜桃汁液，是今年冬季最令人驚豔的純淨之作。',
+        content: [
+          '潔蒂普（Gedeb）位於耶加雪菲產區最南端，擁有得天獨厚的高海拔與肥沃紅土。今年我們杯測了超過二十支衣索比亞新產季生豆，這支來自潔蒂普處理廠的水洗 G1 批次，以極高的乾淨度脫穎而出。',
+          '磨開乾粉的瞬間，清雅的茉莉花與橙花香氣便充滿整個空間。注入熱水後，濕香轉為成熟的白桃與一絲淡淡的伯爵茶佛手柑氣息。',
+          '在高溫品飲時，它呈現出極為細緻的檸檬酸質，毫無尖銳感；隨著溫度降至 55°C 左右，白桃與蜂蜜的甜度大幅提升，尾韻則是綿長且令人愉悅的烏龍茶回甘。若你喜愛茶感明顯、風味純淨的淺焙豆，這支絕對值得收進豆單。'
+        ],
+        flavors: ['茉莉花香', '白桃', '檸檬草', '伯爵茶'],
+        likes: 94,
+        liked: false,
+        bookmarked: true,
+        comments: [
+          { author: '阿傑', date: '2026-12-10', text: '潔蒂普產區的水洗豆真的從沒讓我失望過，做冰手沖也超棒！' }
+        ]
+      },
+      {
+        id: 'art-3',
+        featured: false,
+        title: '台北老宅裡的慢時光：大稻埕三間不可錯過的自家烘焙手沖專門店',
+        category: '咖啡館筆記',
+        date: '2026-12-03',
+        readTime: '7 分鐘閱讀',
+        author: '陳柏翰 · 城市漫步者',
+        image: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80',
+        summary: '走進紅磚拱廊與木質窗花之間，空氣中飄散著中藥材與新鮮烘焙咖啡豆交織的迷人氣息。精選三間藏身大稻埕巷弄、各自擁有獨特美學的質感咖啡空間。',
+        content: [
+          '大稻埕迷人的地方，在於它總能讓歷史建築與當代生活自然共生。週末午後，避開主街的喧囂，轉進迪化街二段與涼州街的小巷，你會發現幾間將老宅靈魂保存得極為完好的自家烘焙咖啡館。',
+          '第一間「木影珈琲」位於一棟百年街屋的二樓，保留了磨石子地板與天井採光。主理人擅長法蘭絨手沖，特別推薦點一杯中深焙的曼特寧，厚實的奶油滑順感配上手工焦糖布丁，是冬日最奢侈的享受。',
+          '第二間「拾光焙煎所」則以極簡水泥與原木吧台打造出安靜的閱讀氛圍，店內提供超過十款單品淺焙豆，咖啡師會細心詢問你偏好的酸甜比例，甚至能試聞乾香再做決定。',
+          '最後一站不妨來到河岸旁的「夕照小館」，點一杯帶點酒香的哥斯大黎加蜜處理，看著淡水河面的落日餘暉，為這趟台北咖啡散步畫下完美句點。'
+        ],
+        flavors: ['焦糖布丁', '黑巧克力', '烤榛果', '老宅氛圍'],
+        likes: 156,
+        liked: false,
+        bookmarked: false,
+        comments: []
+      },
+      {
+        id: 'art-4',
+        featured: false,
+        title: '2026 手搖磨豆機選購指南：平刀與錐刀的風味差異，以及三款進階推薦',
+        category: '器具推薦',
+        date: '2026-11-26',
+        readTime: '8 分鐘閱讀',
+        author: '林辰安 · 首席沖煮師',
+        image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=1000&q=80',
+        summary: '升級咖啡風味最快的方法，往往不是換更貴的豆子，而是擁有一台粒徑均勻的磨豆機。本文深入淺出解析刀盤結構，幫你找到最契合的居家研磨夥伴。',
+        content: [
+          '許多剛踏入手沖領域的朋友，常會問：「我應該先買溫控手沖壺，還是先升級磨豆機？」答案毫無疑問是磨豆機。如果咖啡粉粗細不均，細粉會過度萃取帶來苦澀，粗粉則萃取不足產生酸澀，再好的技術也難以挽救。',
+          '目前主流手搖磨豆機多採用「錐刀」結構，優點是省力、研磨效率高，且能帶出豐富的層次感與甜度；而近年也有少數高階手搖推出「類平刀」或高均勻度七芯刀盤，強調極致的風味清晰度與明亮果酸。',
+          '選購時建議關注三個核心指標：軸承的同心度（決定粗細均勻度）、刻度調整的細緻度（每格 15-20 微米最為理想），以及清潔拆卸是否直覺免歸零。投資一台好的手搖磨豆機，它能陪伴你度過未來五到十年的每一個早晨。'
+        ],
+        flavors: ['均勻度', '高甜感', '乾淨度', '器具評測'],
+        likes: 82,
+        liked: false,
+        bookmarked: false,
+        comments: []
+      },
+      {
+        id: 'art-5',
+        featured: false,
+        title: '哥倫比亞 天堂莊園 雙重厭氧發酵：草莓奶昔與玫瑰花瓣的奔放饗宴',
+        category: '咖啡豆評測',
+        date: '2026-11-19',
+        readTime: '5 分鐘閱讀',
+        author: '蘇語晴 · 杯測師',
+        image: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80',
+        summary: '厭氧發酵處理法持續顛覆人們對咖啡風味的想像。這支來自考卡省天堂莊園的特殊批次，以驚人的草莓優格與玫瑰香氣，展現現代精品咖啡的實驗精神。',
+        content: [
+          '提到哥倫比亞的創新處理法，天堂莊園（Finca El Paraíso）絕對是不可忽視的名字。莊園主 Diego Bermudez 透過精準控溫的雙重厭氧發酵與熱衝擊水洗技術，將咖啡櫻桃中的芳香物質最大化地保留下來。',
+          '這支豆子在研磨時就散發出宛如草莓果醬與乾燥玫瑰花瓣的濃郁香氣，甚至會讓人一度懷疑是否加入了天然香料——但這完全來自於精準的微生物發酵控制。',
+          '沖煮建議：由於厭氧豆的豆質較為疏鬆、萃取率極高，建議將水溫降至 88°C - 89°C，並稍微調粗研磨度，避免過度萃取而產生過重的發酵酒感。當你抓到正確的甜蜜點，它會呈現出絲滑的草莓奶昔口感，令人難忘。'
+        ],
+        flavors: ['草莓奶昔', '玫瑰花瓣', '水蜜桃', '優格酸甜'],
+        likes: 112,
+        liked: false,
+        bookmarked: false,
+        comments: []
+      },
+      {
+        id: 'art-6',
+        featured: false,
+        title: '水質決定一杯咖啡的 98%：居家沖煮不可忽略的 TDS 與礦物質密碼',
+        category: '手沖技巧',
+        date: '2026-11-11',
+        readTime: '6 分鐘閱讀',
+        author: '林辰安 · 首席沖煮師',
+        image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b90?auto=format&fit=crop&w=1000&q=80',
+        summary: '明明買了跟咖啡館一模一樣的豆子，在家沖起來卻總是少了一點立體感？問題很可能出在「水」。了解鎂離子與碳酸氫鹽如何影響萃取，讓你的手沖瞬間升級。',
+        content: [
+          '一杯手沖咖啡裡，有超過 98.5% 都是水。然而在日常沖煮中，水質卻是最容易被忽略的變因。如果你使用純水（RO 逆滲透水）沖煮，往往會覺得咖啡平淡無味；若使用硬度過高的自來水，果酸則會被碳酸氫鹽中和，喝起來顯得呆板厚重。',
+          '精品咖啡協會（SCA）建議的理想沖煮水質，總溶解固體（TDS）應落在 75 至 150 ppm 之間，且富含適量的「鎂離子（Mg²⁺）」與「鈣離子（Ca²⁺）」。其中鎂離子特別容易與咖啡中的果香、花香分子結合，能讓淺焙豆的風味變得立體鮮明。',
+          '在家最簡單的實踐方式，是挑選市售 TDS 約 50-100 ppm 的天然軟水礦泉水進行對比測試。下次不妨買兩瓶不同品牌的礦泉水，用完全相同的參數沖同一支豆子，你會驚訝於水質帶來的巨大差異！'
+        ],
+        flavors: ['沖煮科學', '明亮果酸', '礦物質', '清澈口感'],
+        likes: 76,
+        liked: false,
+        bookmarked: false,
+        comments: []
+      }
+    ];
+
+    // Application State
+    let articles = [];
+    let currentCategory = '全部';
+    let searchQuery = '';
+    let showBookmarksOnly = false;
+    let activeArticleId = null;
+
+    // Calculator State
+    let calcDose = 15;
+    let calcRatio = 15;
+    let calcRoast = 'light'; // 'light' | 'medium' | 'dark'
+
+    // Fallback placeholder image
+    const FALLBACK_IMG = 'https://placehold.co/800x500/2C1E18/FAF8F5?text=Morning+Roast+Coffee';
+
+    // ==================== INITIALIZATION ====================
+    function initApp() {
+      initTheme();
+      loadArticles();
+      renderCategoryTabs();
+      renderHero();
+      renderArticles();
+      updateBookmarkBadge();
+      initCalculator();
+    }
+
+    // Load articles from localStorage or seed defaults
+    function loadArticles() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          articles = JSON.parse(saved);
+        } else {
+          articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+          saveArticles();
+        }
+      } catch (err) {
+        console.error('Failed to load articles:', err);
+        articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+      }
+    }
+
+    function saveArticles() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
+      } catch (err) {
+        console.error('Failed to save articles:', err);
+      }
+    }
+
+    // ==================== THEME MANAGEMENT ====================
+    function initTheme() {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      showToast(isDark ? '已切換至「深烘焙」深色模式' : '已切換至「晨光米白」淺色模式');
+    }
+
+    // ==================== RENDER HERO SECTION ====================
+    function renderHero() {
+      const hero = articles.find(a => a.featured) || articles[0];
+      const container = document.getElementById('heroContainer');
+      if (!hero || !container) return;
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div class="lg:col-span-7 relative min-h-[260px] sm:min-h-[360px] lg:min-h-[420px] overflow-hidden bg-espresso-900">
+            <img src="${hero.image}" alt="${escapeHtml(hero.title)}"
+              onerror="this.src='${FALLBACK_IMG}'"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+            <div class="absolute top-4 left-4 flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-espresso-900/80 text-cream-50 backdrop-blur-md">
+                封面精選
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-caramel-500 text-white">
+                ${escapeHtml(hero.category)}
+              </span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-cream-50 dark:bg-espresso-900">
+            <div class="space-y-4">
+              <div class="flex items-center gap-2.5 text-xs text-espresso-400 dark:text-espresso-200/70">
+                <span>${hero.date}</span>
+                <span>·</span>
+                <span>${escapeHtml(hero.readTime)}</span>
+              </div>
+
+              <h1 onclick="openReadModal('${hero.id}')"
+                class="font-serif text-2xl sm:text-3xl font-bold leading-snug text-espresso-900 dark:text-cream-50 hover:text-caramel-600 dark:hover:text-caramel-400 cursor-pointer transition-colors">
+                ${escapeHtml(hero.title)}
+              </h1>
+
+              <p class="text-sm leading-relaxed text-espresso-600 dark:text-espresso-200/80 line-clamp-3">
+                ${escapeHtml(hero.summary)}
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${hero.flavors.map(f => `
+                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-cream-200/80 dark:bg-espresso-800 text-espresso-700 dark:text-cream-200">
+                    # ${escapeHtml(f)}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="pt-6 mt-6 border-t border-espresso-200/60 dark:border-espresso-800 flex items-center justify-between">
+              <span class="text-xs font-medium text-espresso-600 dark:text-espresso-300">${escapeHtml(hero.author)}</span>
+              <button onclick="openReadModal('${hero.id}')"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-espresso-800 hover:bg-espresso-700 dark:bg-caramel-500 dark:hover:bg-caramel-400 text-cream-50 text-xs sm:text-sm font-semibold transition-all active:scale-95">
+                <span>閱讀全文</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== CATEGORY TABS & FILTERING ====================
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = !showBookmarksOnly && currentCategory === cat;
+        return `
+          <button onclick="selectCategory('${cat}')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all ${
+              isActive
+                ? 'bg-espresso-800 dark:bg-caramel-500 text-cream-50 shadow-sm'
+                : 'bg-cream-50 dark:bg-espresso-900 text-espresso-600 dark:text-espresso-200 border border-espresso-200/70 dark:border-espresso-800 hover:border-caramel-500'
+            }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      showBookmarksOnly = false;
+      currentCategory = cat;
+      updateBookmarkNavStyle();
+      renderCategoryTabs();
+      renderArticles();
+    }
+
+    function toggleBookmarkFilter() {
+      showBookmarksOnly = !showBookmarksOnly;
+      updateBookmarkNavStyle();
+      renderCategoryTabs();
+      renderArticles();
+      if (showBookmarksOnly) {
+        showToast('正在檢視「我的收藏」文章');
+      }
+    }
+
+    function updateBookmarkNavStyle() {
+      const btn = document.getElementById('navBookmarkBtn');
+      if (showBookmarksOnly) {
+        btn.classList.add('border-caramel-500', 'text-caramel-500', 'ring-2', 'ring-caramel-500/20');
+      } else {
+        btn.classList.remove('border-caramel-500', 'text-caramel-500', 'ring-2', 'ring-caramel-500/20');
+      }
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !searchQuery);
+      renderArticles();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      handleSearch('');
+    }
+
+    function resetFilters(e) {
+      if (e) e.preventDefault();
+      currentCategory = '全部';
+      showBookmarksOnly = false;
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      updateBookmarkNavStyle();
+      renderCategoryTabs();
+      renderArticles();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== RENDER ARTICLES GRID ====================
+    function renderArticles() {
+      const grid = document.getElementById('articlesGrid');
+      const emptyState = document.getElementById('emptyState');
+      const resultsCount = document.getElementById('resultsCount');
+      const activeFilterLabel = document.getElementById('activeFilterLabel');
+
+      const filtered = articles.filter(art => {
+        if (showBookmarksOnly && !art.bookmarked) return false;
+        if (!showBookmarksOnly && currentCategory !== '全部' && art.category !== currentCategory) return false;
+        if (searchQuery) {
+          const haystack = [
+            art.title,
+            art.summary,
+            art.category,
+            art.author,
+            ...(art.flavors || []),
+            ...(art.content || [])
+          ].join(' ').toLowerCase();
+          return haystack.includes(searchQuery);
+        }
+        return true;
+      });
+
+      resultsCount.textContent = `共 ${filtered.length} 篇文章`;
+      if (showBookmarksOnly) {
+        activeFilterLabel.textContent = '篩選：我的收藏';
+      } else if (currentCategory !== '全部') {
+        activeFilterLabel.textContent = `分類：${currentCategory}`;
+      } else {
+        activeFilterLabel.textContent = '';
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(art => `
+        <article class="group flex flex-col rounded-3xl bg-cream-50 dark:bg-espresso-900 border border-espresso-200/70 dark:border-espresso-800 overflow-hidden shadow-sm hover:shadow-md hover:border-caramel-500/50 transition-all duration-300">
+          <!-- Card Image -->
+          <div onclick="openReadModal('${art.id}')" class="relative aspect-[16/10] overflow-hidden bg-cream-200 dark:bg-espresso-800 cursor-pointer">
+            <img src="${art.image}" alt="${escapeHtml(art.title)}"
+              onerror="this.src='${FALLBACK_IMG}'"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-espresso-900/75 text-cream-50 backdrop-blur-sm">
+              ${escapeHtml(art.category)}
+            </span>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-2 text-[11px] text-espresso-400 dark:text-espresso-200/70">
+                <span>${art.date}</span>
+                <span>·</span>
+                <span>${escapeHtml(art.readTime)}</span>
+              </div>
+
+              <h3 onclick="openReadModal('${art.id}')"
+                class="font-serif text-lg font-bold leading-snug text-espresso-900 dark:text-cream-50 group-hover:text-caramel-600 dark:group-hover:text-caramel-400 cursor-pointer transition-colors line-clamp-2">
+                ${escapeHtml(art.title)}
+              </h3>
+
+              <p class="text-xs leading-relaxed text-espresso-600 dark:text-espresso-200/75 line-clamp-2">
+                ${escapeHtml(art.summary)}
+              </p>
+
+              <!-- Flavor Tags -->
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${(art.flavors || []).slice(0, 3).map(f => `
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-cream-200/70 dark:bg-espresso-800 text-espresso-600 dark:text-cream-200">
+                    ${escapeHtml(f)}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="pt-3 border-t border-espresso-200/60 dark:border-espresso-800 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <button onclick="toggleLike('${art.id}', event)"
+                  class="flex items-center gap-1 text-xs font-medium transition-colors ${art.liked ? 'text-rose-500' : 'text-espresso-400 hover:text-rose-500'}">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${art.liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                  </svg>
+                  <span>${art.likes}</span>
+                </button>
+
+                <button onclick="toggleBookmark('${art.id}', event)"
+                  class="flex items-center gap-1 text-xs font-medium transition-colors ${art.bookmarked ? 'text-caramel-500' : 'text-espresso-400 hover:text-caramel-500'}">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${art.bookmarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+                  </svg>
+                </button>
+              </div>
+
+              <button onclick="openReadModal('${art.id}')" class="text-xs font-semibold text-caramel-600 dark:text-caramel-400 hover:underline">
+                閱讀全文 →
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ==================== LIKES & BOOKMARKS ====================
+    function toggleLike(id, e) {
+      if (e) e.stopPropagation();
+      const art = articles.find(a => a.id === id);
+      if (!art) return;
+      art.liked = !art.liked;
+      art.likes += art.liked ? 1 : -1;
+      saveArticles();
+      renderArticles();
+      if (activeArticleId === id) updateModalInteractions(art);
+    }
+
+    function toggleBookmark(id, e) {
+      if (e) e.stopPropagation();
+      const art = articles.find(a => a.id === id);
+      if (!art) return;
+      art.bookmarked = !art.bookmarked;
+      saveArticles();
+      updateBookmarkBadge();
+      renderArticles();
+      if (activeArticleId === id) updateModalInteractions(art);
+      showToast(art.bookmarked ? '已加入「我的收藏」' : '已從收藏移除');
+    }
+
+    function updateBookmarkBadge() {
+      const count = articles.filter(a => a.bookmarked).length;
+      const badge = document.getElementById('bookmarkCountBadge');
+      badge.textContent = count;
+      badge.classList.toggle('hidden', count === 0);
+    }
+
+    // ==================== IMMERSIVE READ MODAL ====================
+    function openReadModal(id) {
+      const art = articles.find(a => a.id === id);
+      if (!art) return;
+      activeArticleId = id;
+
+      document.getElementById('modalCategory').textContent = art.category;
+      document.getElementById('modalTitle').textContent = art.title;
+      document.getElementById('modalAuthor').textContent = art.author;
+      document.getElementById('modalDate').textContent = art.date;
+      document.getElementById('modalReadTime').textContent = art.readTime;
+
+      const imgEl = document.getElementById('modalImage');
+      imgEl.src = art.image;
+      imgEl.alt = art.title;
+      imgEl.onerror = () => { imgEl.src = FALLBACK_IMG; };
+
+      document.getElementById('modalFlavors').innerHTML = (art.flavors || []).map(f => `
+        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-caramel-500/10 text-caramel-600 dark:text-caramel-400">
+          # ${escapeHtml(f)}
+        </span>
+      `).join('');
+
+      document.getElementById('modalContent').innerHTML = (art.content || []).map(p => `
+        <p>${escapeHtml(p)}</p>
+      `).join('');
+
+      updateModalInteractions(art);
+      renderModalComments(art);
+
+      const modal = document.getElementById('readModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeReadModal() {
+      const modal = document.getElementById('readModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      activeArticleId = null;
+    }
+
+    function updateModalInteractions(art) {
+      const likeBtn = document.getElementById('modalLikeBtn');
+      const likeCount = document.getElementById('modalLikeCount');
+      const bmBtn = document.getElementById('modalBookmarkBtn');
+      const bmText = document.getElementById('modalBookmarkText');
+
+      likeCount.textContent = art.likes;
+      likeBtn.className = `flex items-center gap-2 px-4 py-2 rounded-xl border text-sm font-medium transition-all active:scale-95 ${
+        art.liked
+          ? 'bg-rose-500/10 border-rose-500/40 text-rose-500'
+          : 'border-espresso-200 dark:border-espresso-700 text-espresso-600 dark:text-cream-200 hover:border-rose-400'
+      }`;
+      likeBtn.querySelector('svg').setAttribute('fill', art.liked ? 'currentColor' : 'none');
+
+      bmText.textContent = art.bookmarked ? '已收藏' : '收藏文章';
+      bmBtn.className = `flex items-center gap-2 px-4 py-2 rounded-xl border text-sm font-medium transition-all active:scale-95 ${
+        art.bookmarked
+          ? 'bg-caramel-500/15 border-caramel-500/50 text-caramel-600 dark:text-caramel-400'
+          : 'border-espresso-200 dark:border-espresso-700 text-espresso-600 dark:text-cream-200 hover:border-caramel-500'
+      }`;
+      bmBtn.querySelector('svg').setAttribute('fill', art.bookmarked ? 'currentColor' : 'none');
+    }
+
+    function toggleLikeCurrent() {
+      if (activeArticleId) toggleLike(activeArticleId);
+    }
+
+    function toggleBookmarkCurrent() {
+      if (activeArticleId) toggleBookmark(activeArticleId);
+    }
+
+    function renderModalComments(art) {
+      const list = document.getElementById('modalCommentsList');
+      const comments = art.comments || [];
+      document.getElementById('modalCommentCount').textContent = comments.length;
+
+      if (comments.length === 0) {
+        list.innerHTML = `<p class="text-xs text-espresso-400 py-3">目前還沒有留言，成為第一位分享心得的讀者吧！</p>`;
+        return;
+      }
+
+      list.innerHTML = comments.map(c => `
+        <div class="p-4 rounded-2xl bg-cream-100 dark:bg-espresso-800/70 border border-espresso-200/50 dark:border-espresso-800">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-espresso-800 dark:text-cream-100">${escapeHtml(c.author)}</span>
+            <span class="text-[11px] text-espresso-400">${escapeHtml(c.date)}</span>
+          </div>
+          <p class="text-sm text-espresso-700 dark:text-cream-200/90 leading-relaxed">${escapeHtml(c.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    function submitComment(e) {
+      e.preventDefault();
+      if (!activeArticleId) return;
+      const art = articles.find(a => a.id === activeArticleId);
+      if (!art) return;
+
+      const authorInput = document.getElementById('commentAuthorInput');
+      const textInput = document.getElementById('commentTextInput');
+      const author = authorInput.value.trim() || '咖啡愛好者';
+      const text = textInput.value.trim();
+      if (!text) return;
+
+      const today = new Date().toISOString().split('T')[0];
+      art.comments = art.comments || [];
+      art.comments.unshift({ author, date: today, text });
+
+      saveArticles();
+      renderModalComments(art);
+      textInput.value = '';
+      showToast('留言已發布！');
+    }
+
+    function copyArticleLink() {
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = window.location.href;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('文章連結已複製到剪貼簿');
+      } catch (err) {
+        showToast('無法複製連結');
+      }
+    }
+
+    // ==================== WRITE NEW ARTICLE MODAL ====================
+    function openWriteModal() {
+      const modal = document.getElementById('writeModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeWriteModal() {
+      const modal = document.getElementById('writeModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function submitNewArticle(e) {
+      e.preventDefault();
+      const title = document.getElementById('newTitle').value.trim();
+      const category = document.getElementById('newCategory').value;
+      const author = document.getElementById('newAuthor').value.trim() || '晨光讀者';
+      const flavorsRaw = document.getElementById('newFlavors').value.trim();
+      const imageInput = document.getElementById('newImage').value.trim();
+      const summary = document.getElementById('newSummary').value.trim();
+      const contentRaw = document.getElementById('newContent').value.trim();
+
+      if (!title || !summary || !contentRaw) return;
+
+      const flavors = flavorsRaw
+        ? flavorsRaw.split(/[,，、]/).map(s => s.trim()).filter(Boolean)
+        : ['單品手沖', '風味筆記'];
+
+      const content = contentRaw.split(/\n+/).map(p => p.trim()).filter(Boolean);
+      const readMinutes = Math.max(2, Math.ceil(contentRaw.length / 220));
+      const defaultImage = 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1000&q=80';
+
+      const newArticle = {
+        id: 'art-' + Date.now(),
+        featured: false,
+        title,
+        category,
+        date: new Date().toISOString().split('T')[0],
+        readTime: `${readMinutes} 分鐘閱讀`,
+        author,
+        image: imageInput || defaultImage,
+        summary,
+        content,
+        flavors,
+        likes: 1,
+        liked: true,
+        bookmarked: false,
+        comments: []
+      };
+
+      articles.unshift(newArticle);
+      saveArticles();
+
+      // Reset form & close modal
+      document.getElementById('writeArticleForm').reset();
+      closeWriteModal();
+
+      // Reset filters so user immediately sees their new article
+      currentCategory = '全部';
+      showBookmarksOnly = false;
+      renderCategoryTabs();
+      renderArticles();
+      showToast('新文章已成功發布並儲存！');
+    }
+
+    // ==================== POUR-OVER RATIO CALCULATOR ====================
+    function initCalculator() {
+      setRatio(15);
+      setRoast('light');
+      updateCalculatorUI();
+    }
+
+    function syncDose(val) {
+      const parsed = Math.min(60, Math.max(8, Number(val) || 15));
+      calcDose = parsed;
+      document.getElementById('doseRange').value = Math.min(40, Math.max(10, parsed));
+      document.getElementById('doseNumber').value = parsed;
+      updateCalculatorUI();
+    }
+
+    function setRatio(ratio) {
+      calcRatio = ratio;
+      document.querySelectorAll('.ratio-btn').forEach(btn => {
+        const isSelected = Number(btn.dataset.ratio) === ratio;
+        btn.className = `ratio-btn py-2 rounded-xl text-xs font-semibold border transition-all ${
+          isSelected
+            ? 'bg-caramel-500 text-white border-caramel-500 shadow-sm'
+            : 'bg-cream-100 dark:bg-espresso-800 text-espresso-700 dark:text-cream-200 border-espresso-200 dark:border-espresso-700 hover:border-caramel-500'
+        }`;
+      });
+      updateCalculatorUI();
+    }
+
+    function setRoast(roast) {
+      calcRoast = roast;
+      document.querySelectorAll('.roast-btn').forEach(btn => {
+        const isSelected = btn.dataset.roast === roast;
+        btn.className = `roast-btn py-1.5 rounded-xl text-xs font-medium border transition-all ${
+          isSelected
+            ? 'bg-espresso-800 dark:bg-caramel-500 text-cream-50 border-espresso-800 dark:border-caramel-500'
+            : 'bg-cream-100 dark:bg-espresso-800 text-espresso-600 dark:text-cream-200 border-espresso-200 dark:border-espresso-700 hover:border-caramel-500'
+        }`;
+      });
+      updateCalculatorUI();
+    }
+
+    function updateCalculatorUI() {
+      const totalWater = Math.round(calcDose * calcRatio);
+      const estimatedYield = Math.round(totalWater - calcDose * 2); // Coffee grounds absorb ~2x their weight
+      const tempMap = { light: 92, medium: 89, dark: 86 };
+
+      const stage1 = Math.round(calcDose * 2); // 2x dose for bloom
+      const stage2 = Math.round(totalWater * 0.6); // 60% of total water
+      const stage3 = totalWater;
+
+      document.getElementById('calcTotalWater').textContent = totalWater;
+      document.getElementById('calcTemp').textContent = tempMap[calcRoast];
+      document.getElementById('calcYield').textContent = Math.max(0, estimatedYield);
+
+      document.getElementById('stage1Target').textContent = stage1;
+      document.getElementById('stage2Target').textContent = stage2;
+      document.getElementById('stage3Target').textContent = stage3;
+    }
+
+    function scrollToCalculator() {
+      const el = document.getElementById('calculatorWidget');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // ==================== UTILITIES ====================
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Close modals on Escape key or clicking backdrop
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeReadModal();
+        closeWriteModal();
+      }
+    });
+
+    document.getElementById('readModal').addEventListener('click', (e) => {
+      if (e.target.id === 'readModal') closeReadModal();
+    });
+
+    document.getElementById('writeModal').addEventListener('click', (e) => {
+      if (e.target.id === 'writeModal') closeWriteModal();
+    });
+
+    // Boot application
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
